@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livigno Webcams</title>
+<meta name="claude:search" content="Redesigned home page for livignowebcams.com: four live webcams of Livigno's ski area and village, a Livigno weather strip, six apartments and chalets to book with a 10% discount form, skipass and ski hire requests, and contact details. Alpine look with a full-bleed valley video, falling snow, pine-green bands and ski-sign lettering, like a resort trail board or a mountain hut's live camera wall.">
+<meta name="description" content="Live webcams of Livigno, weather, apartments and chalets. Book through our form and get 10% off your next stay in Livigno.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a resort website, crisp and fresh like a bluebird morning at 1816 m
+   IDEA the trail board at the foot of the lifts: pine-green sign panels, white lettering, red marks for what is live
+   PICTURE the real valley video full-bleed under a carved ridge line, falling snow, the four live cams on a wall
+   COLOUR snow white ground, pine green #0d3b2c fields, ice blue sky tint, brand red #e3342f for live, brand lime #7bd23a
+   TYPE Barlow Condensed (ski-sign lettering) + Barlow
+   LAYOUT laptop: video hero with title low-left and cam strip along its foot; phone: title, video, cams stacked */
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f7,#0a1511);--ink:light-dark(#10231c,#e9f1ed);--mut:light-dark(#4b5f57,#9fb3aa);--pine:light-dark(#0d3b2c,#0f2e23);--pine2:light-dark(#145240,#163d30);--ice:light-dark(#e3eff3,#12221c);--card:light-dark(#ffffff,#11211a);--line:light-dark(#d5e0dc,#23392f);--red:#e3342f;--lime:#7bd23a;--snow:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.4vw,52px);font-weight:800}
+h3{font-size:26px;font-weight:700}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.lead{color:var(--mut);max-width:62ch;margin:10px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:6px;border:0;font:600 16px Barlow,sans-serif;text-decoration:none;cursor:pointer;background:var(--red);color:#fff;transition:transform .15s,background .15s}
+.btn:hover{background:#c92621}.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.ghost:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);color:#fff;transition:background .25s,box-shadow .25s}
+.top.solid{background:color-mix(in srgb,var(--pine) 94%,transparent);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.logo{font:800 24px/1 "Barlow Condensed",sans-serif;text-decoration:none;white-space:nowrap;letter-spacing:.01em}
+.logo b{color:var(--lime);font-weight:800}.logo i{color:var(--red);font-style:normal}
+.nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.nav a{padding:10px 11px;border-radius:5px;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap}
+.nav a:hover,.nav a.on{background:rgba(255,255,255,.14)}
+.menu{display:none;margin-left:auto;width:46px;height:46px;border:0;border-radius:6px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+/* hero */
+.hero{position:relative;min-height:min(100svh,940px);display:grid;align-content:end;color:#fff;background:#14302a;overflow:hidden;isolation:isolate}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(6,22,17,.55) 0%,rgba(6,22,17,0) 26%,rgba(6,22,17,0) 46%,rgba(6,22,17,.72) 100%)}
+#snow{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero-in{padding:120px max(5vw,16px) 0;max-width:1340px;width:100%;margin:0 auto}
+.hero h1{font-size:clamp(56px,9vw,124px);font-weight:800;line-height:.92;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 26px;font-size:17px;font-weight:500}
+.facts span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(227,52,47,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(227,52,47,0)}100%{box-shadow:0 0 0 0 rgba(227,52,47,0)}}
+.ridge{display:block;width:100%;height:clamp(40px,7vw,96px);margin-top:-1px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0 max(5vw,16px) 26px;max-width:1340px;margin:0 auto;width:100%}
+.tile{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;border:2px solid rgba(255,255,255,.75);background:#203b33;cursor:pointer;padding:0;color:#fff;text-align:left;transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-3px);border-color:#fff}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile span{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 7px;font:600 15px/1.2 Barlow,sans-serif;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.live{position:absolute;top:8px;left:8px;display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:4px;background:var(--red);color:#fff;font:700 13px/1.2 Barlow,sans-serif}
+.live::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+/* webcams */
+.cams{background:var(--pine);color:#fff}
+.cams .lead{color:#b9d3c8}
+.player{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:18px;margin-top:30px}
+.screen{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#071a13;box-shadow:0 0 0 2px rgba(255,255,255,.14)}
+.screen img,.screen iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.screen .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;border:0;background:rgba(227,52,47,.94);color:#fff;cursor:pointer;display:grid;place-items:center;transition:transform .2s}
+.screen .play:hover{transform:translate(-50%,-50%) scale(1.07)}
+.cap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-top:12px}
+.cap small{color:#b9d3c8;font-size:14px}
+.cap a{color:#fff;font-weight:600}
+.list{display:grid;gap:10px;align-content:start}
+.pick{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;padding:8px;border-radius:8px;background:var(--pine2);border:2px solid transparent;color:#fff;cursor:pointer;text-align:left;font:inherit}
+.pick:hover{border-color:rgba(255,255,255,.35)}
+.pick[aria-pressed=true]{border-color:var(--lime)}
+.pick img{aspect-ratio:16/9;object-fit:cover;border-radius:5px}
+.pick b{display:block;font:700 19px/1.1 "Barlow Condensed",sans-serif}
+.pick em{font-style:normal;color:#b9d3c8;font-size:14px}
+/* meteo */
+.meteo{background:var(--ice)}
+.mhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:26px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;text-align:center}
+.day b{display:block;font:700 18px "Barlow Condensed",sans-serif}
+.day svg{width:52px;height:52px;margin:6px auto}
+.day .t{font:700 26px "Barlow Condensed",sans-serif;white-space:nowrap}
+.day .t small{font-size:18px;color:var(--mut);font-weight:600}
+.day p{margin:4px 0 0;font-size:14px;color:var(--mut)}
+.mnote{margin-top:14px;font-size:14px;color:var(--mut)}
+/* apartments */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:32px}
+.apt{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.apt:hover{transform:translateY(-4px);box-shadow:0 14px 30px -18px rgba(13,59,44,.55)}
+.apt figure{margin:0;position:relative;aspect-ratio:3/2;overflow:hidden}
+.apt figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.apt:hover figure img{transform:scale(1.05)}
+.pet{position:absolute;top:10px;right:10px;display:inline-flex;gap:6px;align-items:center;padding:4px 9px;border-radius:20px;background:#fff;color:#10231c;font-size:13px;font-weight:600}
+.apt .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.apt p{margin:0;color:var(--mut)}
+.addr{display:flex;gap:8px;align-items:center;font-weight:600;font-size:15px}
+.addr svg{flex:none;color:var(--red)}
+.apt .btn{margin-top:auto;align-self:flex-start}
+/* coupon */
+.coupon{background:var(--pine);color:#fff;position:relative;overflow:hidden}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);align-items:start}
+.ticket{display:inline-grid;place-items:center;margin:22px 0;padding:18px 28px;border:2px dashed rgba(255,255,255,.55);border-radius:12px;font:800 clamp(64px,8vw,104px)/.9 "Barlow Condensed",sans-serif;color:var(--lime)}
+.ticket small{font-size:20px;color:#fff;font-weight:700;margin-top:6px}
+.coupon .lead{color:#cfe1d9;font-size:18px}
+form.book{background:var(--card);color:var(--ink);border-radius:12px;padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+form.book h3{grid-column:1/-1}
+.f{display:grid;gap:6px;font-weight:600;font-size:15px}
+.f.full{grid-column:1/-1}
+input,select,textarea{font:16px Barlow,sans-serif;min-height:46px;padding:10px 12px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--pine2);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--lime) 45%,transparent)}
+.sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sizes label{display:grid;gap:2px;padding:10px;border:1.5px solid var(--line);border-radius:8px;cursor:pointer;font-weight:600;font-size:15px;line-height:1.2}
+.sizes label small{font-weight:400;color:var(--mut)}
+.sizes input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.sizes label:has(input:checked){border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,transparent)}
+.sizes label:has(input:focus-visible){outline:3px solid var(--lime)}
+.ok{grid-column:1/-1;display:none;padding:14px;border-radius:8px;background:color-mix(in srgb,var(--lime) 22%,var(--card));font-weight:600}
+.ok.show{display:block}
+.ok pre{white-space:pre-wrap;font:14px/1.45 Barlow,sans-serif;margin:8px 0;font-weight:400}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px}
+.svc article{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;align-items:center;padding:24px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.svc svg{width:110px;height:110px}
+.svc p{margin:6px 0 14px;color:var(--mut)}
+/* about */
+.about{background:var(--ice)}
+.agrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.contact{display:grid;gap:14px;margin-top:22px}
+.contact a,.contact div{display:flex;gap:14px;align-items:center;text-decoration:none;font-size:19px;font-weight:600}
+.contact .ic{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--pine);color:#fff}
+.mapcard{position:relative;border-radius:14px;overflow:hidden;background:var(--pine);color:#fff;min-height:340px;display:grid;align-content:end;padding:24px}
+.mapcard svg.m{position:absolute;inset:0;width:100%;height:100%}
+.mapcard .btns{position:relative;display:flex;flex-wrap:wrap;gap:10px}
+.lt{width:120px;margin-bottom:6px;background:#fff;border-radius:50%;padding:6px}
+/* footer */
+footer{background:#071a13;color:#cfe1d9}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.2fr);gap:32px}
+footer .logo{font-size:30px;color:#fff}
+footer nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}
+footer nav a{text-decoration:none;padding:4px 0}
+footer nav a:hover{color:#fff;text-decoration:underline}
+.sub{display:flex;gap:8px;margin-top:10px}
+.sub input{background:#0f281f;border-color:#2a4a3e;color:#fff}
+.legal{margin-top:36px;padding-top:18px;border-top:1px solid #1d3a2f;font-size:14px;color:#8aa69a}
+@media(max-width:980px){.nav{display:none}.menu{display:grid;place-items:center}.nav.open{display:flex;position:absolute;top:64px;left:12px;right:12px;flex-direction:column;background:var(--pine);border-radius:10px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.3)}.nav.open a{padding:13px 14px;font-size:17px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.player{grid-template-columns:minmax(0,1fr)}.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.cgrid,.agrid,.svc,.fgrid{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hero{min-height:88svh}.grid,.list{grid-template-columns:minmax(0,1fr)}form.book{grid-template-columns:minmax(0,1fr)}.sizes{grid-template-columns:minmax(0,1fr)}.svc article{grid-template-columns:72px minmax(0,1fr);padding:18px}.svc svg{width:72px;height:72px}.pick{grid-template-columns:104px minmax(0,1fr)}.logo{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <a class="logo" href="#home" aria-label="livignowebcams.com home"><b>LIVIGNO</b>WEBCAMS<i>.COM</i></a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="#home">Home</a><a href="#meteo">Meteo</a><a href="#webcams">Webcams</a><a href="#appartaments">Appartaments</a><a href="#skipass">Skipass</a><a href="#skihire">Skihire</a><a href="#about-us">About Us</a><a href="#contact">Contact</a>
+  </nav>
+  <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <img class="poster" src="assets/livigno-poster.jpg" alt="">
+  <video id="vid" autoplay muted loop playsinline poster="assets/livigno-poster.jpg" aria-hidden="true"><source src="assets/livigno.mp4" type="video/mp4"></video>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <h1>Livigno<br>webcams</h1>
+    <div class="facts">
+      <span><i class="dot"></i>4 cams live now</span>
+      <span>1816 m · Valtellina</span>
+      <span id="clock">Livigno time</span>
+      <span id="nowtemp"></span>
+    </div>
+  </div>
+  <div class="strip" id="strip"></div>
+  <svg class="ridge" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--pine)" d="M0 96V62l90-30 70 22 110-46 96 40 64-18 118 52 80-30 92 18 120-60 88 44 70-16 110 46 96-34 84 20 102-40 50 18V96z"/></svg>
+</section>
+
+<section class="band cams" id="webcams">
+  <div class="wrap">
+    <h2>WEBCAMS:</h2>
+    <p class="lead">Skiarea twenty and the city, live from Livigno. Pick a camera and press play.</p>
+    <div class="player">
+      <div>
+        <div class="screen" id="screen"></div>
+        <div class="cap"><div><h3 id="camname"></h3><small id="camsub"></small></div><a id="camlink" href="#" target="_blank" rel="noopener">Open full screen on WhatsUpCams ↗</a></div>
+      </div>
+      <div class="list" id="list"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band meteo" id="meteo">
+  <div class="wrap">
+    <div class="mhead"><div><h2>Meteo Livigno</h2><p class="lead">Five-day forecast for the village at 1816 m.</p></div><a class="btn ghost" href="#webcams">Check the cams</a></div>
+    <div class="days" id="days"></div>
+    <p class="mnote" id="mnote">Forecast by Open-Meteo.</p>
+  </div>
+</section>
+
+<section class="band" id="appartaments">
+  <div class="wrap">
+    <h2>Our apartments and chalets:</h2>
+    <p class="lead">By booking through the form on our website you will get a 10% discount on your next stay in Livigno!</p>
+    <div class="grid" id="apts"></div>
+  </div>
+</section>
+
+<section class="band coupon" id="coupons">
+  <div class="wrap cgrid">
+    <div>
+      <h2>COUPONS:</h2>
+      <div class="ticket">-10%<small>BOOK YOUR VACATION NOW</small></div>
+      <p class="lead">By booking through the form on our website you will get a 10% discount on your next stay in Livigno!</p>
+    </div>
+    <form class="book" id="book" novalidate>
+      <h3>Request here to GET 10% OFF!</h3>
+      <label class="f">Check In<input type="date" id="ci" name="ci" required></label>
+      <label class="f">Check Out<input type="date" id="co" name="co" required></label>
+      <label class="f">Email<input type="email" id="em" name="em" autocomplete="email" required placeholder="name@example.com"></label>
+      <label class="f">How many person<input type="number" id="pp" name="pp" min="1" max="7" value="2" required></label>
+      <fieldset class="f full" style="border:0;padding:0;margin:0"><legend style="margin-bottom:6px">Chose your appartament size</legend>
+        <div class="sizes">
+          <label><input type="radio" name="sz" value="Studio (up to 3 pers.)" checked>Studio<small>up to 3 pers.</small></label>
+          <label><input type="radio" name="sz" value="1 Bedroom (up to 5 pers.)">1 Bedroom<small>up to 5 pers.</small></label>
+          <label><input type="radio" name="sz" value="2 Bedroom (up to 7 pers.)">2 Bedroom<small>up to 7 pers.</small></label>
+        </div>
+      </fieldset>
+      <label class="f full">Additional Information<textarea id="ai" name="ai"></textarea></label>
+      <div class="full" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><button class="btn" type="submit">SEND</button><span style="color:var(--mut);font-size:14px">click here to get the 10% off</span></div>
+      <p class="f full" id="err" role="alert" style="color:var(--red);margin:0"></p>
+      <div class="ok" id="ok" role="status">THANK YOU WE WILL REPLY SHORTLY!<pre id="sum"></pre><a id="mail" href="#">Send this request to info@livigno.net</a> · <button type="button" class="btn ghost" id="copy" style="min-height:36px;padding:0 12px;font-size:14px">Copy</button></div>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="skipass">
+  <div class="wrap">
+    <h2>Skipass &amp; Skihire</h2>
+    <p class="lead">Ask for your skipass and ski hire together with your apartment: write it in the request form and we will reply shortly.</p>
+    <div class="svc">
+      <article>
+        <svg viewBox="0 0 110 110" aria-hidden="true"><rect x="14" y="22" width="82" height="58" rx="8" fill="var(--pine)"/><rect x="14" y="22" width="82" height="16" rx="8" fill="var(--red)"/><rect x="14" y="30" width="82" height="8" fill="var(--red)"/><circle cx="36" cy="60" r="10" fill="#fff"/><rect x="54" y="52" width="32" height="5" rx="2" fill="#fff"/><rect x="54" y="62" width="22" height="5" rx="2" fill="var(--lime)"/><path d="M55 80v14" stroke="var(--mut)" stroke-width="3"/></svg>
+        <div><h3>Skipass</h3><p>One pass for the whole Livigno ski area, Mottolino and Carosello 3000.</p><a class="btn" href="#coupons" data-ask="Skipass">Request skipass</a></div>
+      </article>
+      <article id="skihire">
+        <svg viewBox="0 0 110 110" aria-hidden="true"><g transform="rotate(-18 55 55)"><rect x="38" y="8" width="11" height="94" rx="5.5" fill="var(--red)"/><rect x="58" y="8" width="11" height="94" rx="5.5" fill="var(--pine)"/><rect x="35" y="52" width="17" height="9" rx="2" fill="var(--ink)"/><rect x="55" y="52" width="17" height="9" rx="2" fill="var(--ink)"/></g></svg>
+        <div><h3>Skihire</h3><p>Skis, snowboards and boots for your stay: ask us with your apartment request.</p><a class="btn" href="#coupons" data-ask="Skihire">Request ski hire</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band about" id="about-us">
+  <div class="wrap agrid">
+    <div id="contact">
+      <h2>CONTACT US:</h2>
+      <div class="contact">
+        <img class="lt" src="assets/living-turismo.png" alt="Living Turismo" width="120" height="120">
+        <a href="mailto:info@livigno.net"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>info@livigno.net</a>
+        <a href="tel:+390342996739"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span>+39 0342 996739</a>
+        <div><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Via dala Gesa, 610/a, 23041 Livigno SO</div>
+      </div>
+    </div>
+    <div class="mapcard">
+      <svg class="m" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="600" height="400" fill="#0d3b2c"/>
+        <path d="M0 140 120 40l90 70 80-90 110 100 90-60 110 80v-90H0z" fill="#145240"/>
+        <path d="M0 400V250l100-40 120 30 90-60 120 50 80-30 90 40v160z" fill="#145240"/>
+        <path d="M60 0c40 90 120 120 190 180s170 70 230 120 110 70 120 100" fill="none" stroke="#7fc4e0" stroke-width="10" stroke-linecap="round" opacity=".7"/>
+        <path d="M40 330C160 280 250 230 330 200s170-20 270-60" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" opacity=".7"/>
+        <g transform="translate(330 168)"><circle r="34" fill="#e3342f" opacity=".25"/><path d="M0 14s-16-14-16-27a16 16 0 0 1 32 0C16 0 0 14 0 14z" fill="#e3342f" transform="translate(0 -8)"/><circle cy="-21" r="6" fill="#fff"/></g>
+      </svg>
+      <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Via+dala+Gesa+610%2Fa+23041+Livigno+SO" target="_blank" rel="noopener">Open in Google Maps</a><a class="btn ghost" href="https://www.openstreetmap.org/?mlat=46.5385&amp;mlon=10.1352#map=15/46.5385/10.1352" target="_blank" rel="noopener">OpenStreetMap</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap fgrid">
+    <div><a class="logo" href="#home"><b>LIVIGNO</b>WEBCAMS<i>.COM</i></a><p>Live webcams, weather and apartments in Livigno.</p></div>
+    <nav aria-label="Footer"><a href="#home">Home</a><a href="#meteo">Meteo</a><a href="#webcams">Webcams</a><a href="#appartaments">Appartaments</a><a href="#skipass">Skipass</a><a href="#skihire">Skihire</a><a href="#about-us">About Us</a><a href="#contact">Contact</a></nav>
+    <form id="subf" novalidate><b style="color:#fff">Livignowebcam.com</b><div class="sub"><input type="email" id="subm" aria-label="Email" placeholder="Your email" autocomplete="email"><button class="btn" type="submit">Submit</button></div><p id="subok" style="margin:8px 0 0"></p></form>
+  </div>
+  <div class="wrap legal">© livignowebcams.com · Webcams by WhatsUpCams · Living Turismo, Via dala Gesa 610/a, Livigno</div>
+</footer>
+
+<script>
+{
+const cams=[
+ {id:'01',area:'Skiarea twenty',name:'Ski school area',url:'https://www.whatsupcams.com/en/webcams/Italy/lombardy/Livigno/livigno-webcam-ski-school-area/'},
+ {id:'02',area:'Skiarea twenty',name:'LivignoGo panorama',url:'https://www.whatsupcams.com/en/webcams/Italy/lombardy/Livigno/livigno-webcam-livignogocom-panorama/'},
+ {id:'03',area:'City',name:'Panoramic view from Hotel Teola',url:'https://www.whatsupcams.com/en/webcams/Italy/lombardy/Livigno/amazing-webcam-livigno-panoramic-view-from-hotel-teola/'},
+ {id:'04',area:'City',name:'Livigno city',url:'https://www.whatsupcams.com/en/webcams/Italy/lombardy/Livigno/livigno-city-webcam/'}];
+const apts=[
+ {n:'Casa Emma',img:'casa-emma',d:'Newly built house with four apartments located on the ground floor, first floor and attic. Casa Emma…',a:'Via Dala Gesa 560/544',u:'https://livigno.net/alloggi-livigno/appartamenti-e-chalet/casa-emma-livigno/'},
+ {n:'Casa Koko',img:'casa-koko',pet:1,d:'Casa Koko and its apartments are part of a newly built unit located in a privileged location...',a:'Via Freita, 1592/a',u:'https://livigno.net/alloggi-livigno/appartamenti-e-chalet/casa-koko-livigno/'},
+ {n:'Casa Real Pemont',img:'casa-real-pemont',d:'Casa Real Pemont is a new house with a very spacious and well-equipped apartment in a very beautiful area…',a:'Via Pemont, 391',u:'https://livigno.net/alloggi-livigno/appartamenti-e-chalet/casa-real-pemont-livigno/'},
+ {n:"Chalet Li Palu'",img:'chalet-li-palu',pet:1,d:'Chalet Li Palù is one of the newest housing units in our wide range of accommodation...',a:'Via dala Gesa, 610/a',u:'https://livigno.net/alloggi-livigno/appartamenti-e-chalet/chalet-li-palu-livigno/'},
+ {n:'Casa La Fonte',img:'casa-la-fonte',pet:1,d:'Casa la Fonte is located in the center of the pedestrian area Via Fontana, close to the ski slopes and the ski school…',a:'Via Florin, 496',u:'https://livigno.net/alloggi-livigno/appartamenti-e-chalet/casa-la-fonte-livigno/'},
+ {n:'Chalet Lamada',img:'chalet-lamada',d:'Chalet Lamada is located in the center of the pedestrian island Via Fontana, close to the ski slopes, 100 meters from the ski bus stop...',a:'Via Fontana, 286',u:'https://livigno.net/alloggi-livigno/appartamenti-e-chalet/chalet-lamada-livigno/'}];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const canEmbed=/^https?:$/.test(location.protocol)&&!/claude|anthropic|usercontent/i.test(location.hostname);
+const snap=c=>'assets/cam-'+c.id+'.jpg';
+/* fresh snapshots when the CDN is reachable, local frames otherwise */
+cams.forEach(c=>{const im=new Image();im.onload=()=>{c.fresh=im.src;document.querySelectorAll('img[data-cam="'+c.id+'"]').forEach(i=>i.src=im.src)};im.src='https://cdn.whatsupcams.com/snapshot/it_livigno'+c.id+'.jpg?t='+Date.now()});
+const pin='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>';
+const paw='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="10" r="2.2"/><circle cx="10" cy="6" r="2.2"/><circle cx="14" cy="6" r="2.2"/><circle cx="18" cy="10" r="2.2"/><path d="M12 11c3 0 6 4 6 7 0 2-2 2.5-3 2-1-.4-2-.8-3-.8s-2 .4-3 .8c-1 .5-3 0-3-2 0-3 3-7 6-7z"/></svg>';
+$('#strip').innerHTML=cams.map((c,i)=>'<button class="tile" data-i="'+i+'"><img data-cam="'+c.id+'" src="'+snap(c)+'" alt="" loading="lazy"><b class="live">LIVE</b><span>'+esc(c.name)+'</span></button>').join('');
+$('#list').innerHTML=cams.map((c,i)=>'<button class="pick" data-i="'+i+'" aria-pressed="false"><img data-cam="'+c.id+'" src="'+snap(c)+'" alt="" loading="lazy"><span><b>'+esc(c.area)+'</b><em>'+esc(c.name)+'</em></span></button>').join('');
+let cur=0;
+function show(i,play){cur=i;const c=cams[i];
+ $('#camname').textContent=c.area+' · '+c.name;$('#camsub').textContent='Live stream by WhatsUpCams';$('#camlink').href=c.url;
+ document.querySelectorAll('.pick').forEach(p=>p.setAttribute('aria-pressed',p.dataset.i==i));
+ const s=$('#screen');
+ if(play&&canEmbed){s.innerHTML='<iframe src="https://www.whatsupcams.com/wgt/it_livigno'+c.id+'" title="'+esc(c.name)+' live webcam" allowfullscreen></iframe>';return}
+ s.innerHTML='<img data-cam="'+c.id+'" src="'+(c.fresh||snap(c))+'" alt="'+esc(c.name)+', latest frame"><b class="live">LIVE</b><button class="play" aria-label="Play '+esc(c.name)+'"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></button>';
+ s.querySelector('.play').onclick=()=>{if(canEmbed)show(i,true);else window.open(c.url,'_blank','noopener')};
+}
+show(0);
+$('#list').onclick=e=>{const b=e.target.closest('.pick');if(b)show(+b.dataset.i,true)};
+$('#strip').onclick=e=>{const b=e.target.closest('.tile');if(b){show(+b.dataset.i,true);$('#webcams').scrollIntoView()}};
+$('#apts').innerHTML=apts.map(a=>'<article class="apt"><figure><img src="assets/'+a.img+'.jpg" alt="'+esc(a.n)+', Livigno" loading="lazy">'+(a.pet?'<span class="pet">'+paw+'Pets welcome</span>':'')+'</figure><div class="body"><h3>'+esc(a.n)+'</h3><p>'+esc(a.d)+'</p><span class="addr">'+pin+esc(a.a)+'</span><a class="btn" href="'+a.u+'" target="_blank" rel="noopener">View More</a></div></article>').join('');
+/* header, menu, active link */
+const top=$('#top'),nav=$('#nav'),menu=$('#menu');
+const onScroll=()=>top.classList.toggle('solid',scrollY>40||nav.classList.contains('open'));
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+menu.onclick=()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o);onScroll()};
+nav.onclick=e=>{if(e.target.tagName==='A'){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}};
+const secs=['home','meteo','webcams','appartaments','skipass','about-us'];
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(id=>io.observe(document.getElementById(id)));
+/* clock */
+const tick=()=>{$('#clock').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',weekday:'short',hour:'2-digit',minute:'2-digit'}).format(new Date())+' in Livigno'};tick();setInterval(tick,30000);
+/* meteo */
+const icon=c=>{const sun='<circle cx="26" cy="22" r="10" fill="#f5b83d"/>',cl='<path d="M14 40h26a8 8 0 0 0 0-16 11 11 0 0 0-21-2 7 7 0 0 0-5 18z" fill="#9fb3bd"/>',snowI='<g fill="#5aa9d6"><circle cx="18" cy="46" r="2.4"/><circle cx="27" cy="49" r="2.4"/><circle cx="36" cy="46" r="2.4"/></g>',rain='<path d="M18 44l-2 6M27 44l-2 6M36 44l-2 6" stroke="#3b82c4" stroke-width="2.5" stroke-linecap="round"/>';
+ const g=c===0?sun:c<=2?sun+cl:c<=48?cl:(c>=71&&c<=77)||c===85||c===86?cl+snowI:cl+rain;return '<svg viewBox="0 0 52 52" aria-hidden="true">'+g+'</svg>'};
+const word=c=>c===0?'Clear':c<=2?'Partly cloudy':c===3?'Cloudy':c<=48?'Fog':c<=67?'Rain':c<=77?'Snow':c<=82?'Showers':c<=86?'Snow showers':'Storm';
+fetch('https://api.open-meteo.com/v1/forecast?latitude=46.5385&longitude=10.1352&elevation=1816&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum&current=temperature_2m&timezone=Europe%2FRome&forecast_days=5')
+ .then(r=>r.json()).then(d=>{const D=d.daily;
+  $('#days').innerHTML=D.time.map((t,i)=>{const dt=new Date(t+'T12:00:00');return '<div class="day"><b>'+(i?dt.toLocaleDateString('en-GB',{weekday:'short',day:'numeric'}):'Today')+'</b>'+icon(D.weather_code[i])+'<div class="t">'+Math.round(D.temperature_2m_max[i])+'° <small>'+Math.round(D.temperature_2m_min[i])+'°</small></div><p>'+word(D.weather_code[i])+(D.snowfall_sum[i]>0?' · '+D.snowfall_sum[i].toFixed(0)+' cm':'')+'</p></div>'}).join('');
+  if(d.current)$('#nowtemp').textContent=Math.round(d.current.temperature_2m)+'° now';
+ }).catch(()=>{$('#days').innerHTML='<div class="day" style="grid-column:1/-1;text-align:left"><b>Forecast not available right now</b><p>Look at the live webcams for the conditions on the slopes, or open the forecast on <a href="https://open-meteo.com/en/docs#latitude=46.5385&longitude=10.1352" target="_blank" rel="noopener">Open-Meteo</a>.</p></div>'});
+/* booking form */
+const f=$('#book'),today=new Date(),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+$('#ci').min=$('#co').min=iso(today);
+$('#ci').onchange=()=>{$('#co').min=$('#ci').value;if($('#co').value<$('#ci').value)$('#co').value=''};
+document.querySelectorAll('[data-ask]').forEach(b=>b.addEventListener('click',()=>{const t=$('#ai');if(!t.value.includes(b.dataset.ask))t.value=(t.value?t.value+'\n':'')+b.dataset.ask+': ';setTimeout(()=>t.focus({preventScroll:true}),400)}));
+f.onsubmit=e=>{e.preventDefault();const err=$('#err');err.textContent='';
+ if(!$('#ci').value||!$('#co').value)return err.textContent='Please choose check in and check out.';
+ if($('#co').value<=$('#ci').value)return err.textContent='Check out must be after check in.';
+ if(!/^\S+@\S+\.\S+$/.test($('#em').value))return err.textContent='Please write a valid email.';
+ const sz=f.querySelector('[name=sz]:checked').value;
+ const txt='10% OFF request – livignowebcams.com\nCheck In: '+$('#ci').value+'\nCheck Out: '+$('#co').value+'\nEmail: '+$('#em').value+'\nPersons: '+$('#pp').value+'\nApartment size: '+sz+'\nAdditional Information: '+($('#ai').value||'-');
+ $('#sum').textContent=txt;$('#mail').href='mailto:info@livigno.net?subject='+encodeURIComponent('10% OFF request')+'&body='+encodeURIComponent(txt);$('#ok').classList.add('show');
+ try{localStorage.setItem('lw-book',JSON.stringify({em:$('#em').value}))}catch(_){}};
+$('#copy').onclick=()=>{navigator.clipboard?.writeText($('#sum').textContent).then(()=>$('#copy').textContent='Copied',()=>{})};
+try{const s=JSON.parse(localStorage.getItem('lw-book')||'{}');if(s.em)$('#em').value=s.em}catch(_){}
+$('#subf').onsubmit=e=>{e.preventDefault();$('#subok').textContent=/^\S+@\S+\.\S+$/.test($('#subm').value)?'Thanks for submitting!':'Please write a valid email.'};
+/* falling snow over the hero video */
+const cv=$('#snow'),cx=cv.getContext('2d'),hero=$('#home'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,flakes=[],run=true,seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const size=()=>{const r=devicePixelRatio||1;W=hero.clientWidth;H=hero.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);flakes=Array.from({length:Math.min(160,Math.round(W/9))},()=>({x:rnd()*W,y:rnd()*H,r:.8+rnd()*2.4,s:.3+rnd()*.9,w:rnd()*6.28}))};
+const ro=new ResizeObserver(size);ro.observe(hero);
+const frame=()=>{if(!run)return;cx.clearRect(0,0,W,H);cx.fillStyle='rgba(255,255,255,.85)';cx.beginPath();for(const p of flakes){p.y+=p.s*(p.r*.6);p.w+=.01;p.x+=Math.sin(p.w)*.35;if(p.y>H+4){p.y=-4;p.x=rnd()*W}cx.moveTo(p.x+p.r,p.y);cx.arc(p.x,p.y,p.r,0,6.283)}cx.fill();requestAnimationFrame(frame)};
+const vis=new IntersectionObserver(([en])=>{run=en.isIntersecting&&!still;const v=$('#vid');if(run){frame();v.play?.().catch(()=>{})}else if(!still)v.pause?.()});
+if(still){$('#vid').removeAttribute('autoplay');$('#vid').pause?.()}else vis.observe(hero);
+}
+</script>
+</body>
+</html>
